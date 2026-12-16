@@ -6,6 +6,8 @@ ENTRY_TEXT = "Sunbeam Borrowers' Day: stand in a patch of sunlight, lend your sh
 def validate(text):
     if not isinstance(text, str) or not 1 <= len(text) <= 140:
         raise ValueError("Entry must contain 1 to 140 characters.")
+    if text != text.strip():
+        raise ValueError("Entry must not have leading or trailing whitespace.")
     if any(char in text for char in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
         raise ValueError("Entry must be a single line.")
     if not text.startswith("Sunbeam Borrowers' Day:"):
